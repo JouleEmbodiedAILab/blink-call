@@ -8,6 +8,7 @@ from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtMultimedia import QMediaDevices, QSoundEffect
 
 from blink_call.core.audio_status_logging import log_audio_status
+from blink_call.core.looping_wav_effect import LoopingWavEffect
 
 audio_logger = logging.getLogger("blink_call.audio")
 
@@ -42,7 +43,7 @@ class RecoveringSoundEffect(QObject):
         self._loop_count = int(loop_count)
         self._continuous = self._loop_count == int(QSoundEffect.Loop.Infinite.value)
         self._component = component
-        self._effect_factory = _effect_factory or QSoundEffect
+        self._effect_factory = _effect_factory or (LoopingWavEffect if self._continuous else QSoundEffect)
         self._scheduler = _scheduler or QTimer.singleShot
         self._clock = _clock or time.monotonic
         self._default_audio_output = _default_audio_output or QMediaDevices.defaultAudioOutput
@@ -59,6 +60,7 @@ class RecoveringSoundEffect(QObject):
         self._play_requested = False
         self._source_duration_ms = None
         self._playback_deadline = None
+        self._last_processed_us = 0
 
         self._monitor_timer = QTimer(self)
         self._monitor_timer.setInterval(2000)
@@ -151,10 +153,11 @@ class RecoveringSoundEffect(QObject):
 
         effect = self._effect_factory(self)
         self._effect = effect
-        effect.setLoopCount(self._loop_count)
+        if not self._continuous:
+            effect.setLoopCount(self._loop_count)
+            effect.loadedChanged.connect(lambda effect=effect: self._on_status_changed(effect, generation))
         effect.setVolume(self._volume)
         effect.statusChanged.connect(lambda effect=effect: self._on_status_changed(effect, generation))
-        effect.loadedChanged.connect(lambda effect=effect: self._on_status_changed(effect, generation))
         effect.playingChanged.connect(lambda effect=effect: self._on_playing_changed(effect, generation))
 
         device = self._get_default_audio_output()
@@ -240,7 +243,11 @@ class RecoveringSoundEffect(QObject):
         self._awaiting_start = False
         self._retry_scheduled = False
         self._loading_wait_key = None
-        if not self._continuous and self._source_duration_ms is not None:
+        if self._continuous:
+            self._last_processed_us = self._effect.processedUSecs()
+            # Give the new sink a full monitoring interval to consume audio.
+            self._monitor_timer.start()
+        elif self._source_duration_ms is not None:
             # QSoundEffect can report Ready/playing=True while its sink is
             # stalled. isPlaying() only acknowledges the play command; require
             # a finite sound to finish within its WAV duration plus drain time.
@@ -391,12 +398,15 @@ class RecoveringSoundEffect(QObject):
     def _monitor_playback(self):
         if not self._continuous or not self._play_requested or self._pending_play:
             return
+        reason = "playback_interrupted"
         if self._effect.status() == QSoundEffect.Status.Ready and self._effect.isPlaying():
-            return
-        # A loop can stop after its initial successful start (device removal,
-        # suspend/resume, or a backend error). Recreate the sink while the
-        # caller still requests an alarm; stop() cancels all further recovery.
-        self._create_effect("playback_interrupted")
+            # An active sink can stop consuming samples without reporting an error.
+            processed_us = self._effect.processedUSecs()
+            if processed_us > self._last_processed_us:
+                self._last_processed_us = processed_us
+                return
+            reason = "playback_stalled"
+        self._create_effect(reason)
         self.play()
 
     def log_state(self, event: str):
