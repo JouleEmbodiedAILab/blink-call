@@ -14,7 +14,6 @@ try {
     New-Item -ItemType Directory -Force $OutputDir | Out-Null
     python -m nuitka `
       --standalone `
-      --msvc=latest `
       --assume-yes-for-downloads `
       --windows-console-mode=disable `
       --windows-icon-from-ico=assets/icons/app_icon.ico `
