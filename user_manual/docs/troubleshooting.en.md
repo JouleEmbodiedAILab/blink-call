@@ -133,3 +133,5 @@ When reporting a problem through [GitHub Issues](https://github.com/JouleEmbodie
 - Screenshots that help explain the problem.
 
 If staff need logs or a camera recording, they will explain how to obtain them. Recordings may contain the patient's face and surroundings. Obtain consent first and do not upload sensitive footage directly to a public issue.
+
+You can also follow our [WeChat Official Account](index.md#wechat) for Blink Call updates.

@@ -80,3 +80,5 @@ If the problem remains, report it through [GitHub Issues](https://github.com/Jou
 - Logs, if staff specifically request them.
 
 Do not publicly upload camera recordings unless staff confirm they are needed and explain a safe way to transfer them.
+
+You can also follow our [WeChat Official Account](index.md#wechat) for Blink Call updates.

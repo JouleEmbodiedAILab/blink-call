@@ -10,6 +10,8 @@
     <a href="https://JouleEmbodiedAILab.github.io/blink-call/first-use/"><strong>首次使用指南</strong></a>
     ·
     <a href="https://JouleEmbodiedAILab.github.io/blink-call/"><strong>完整用户手册</strong></a>
+    ·
+    <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf"><strong>技术报告</strong></a>
   </p>
 </div>
 
@@ -27,6 +29,20 @@ https://github.com/user-attachments/assets/2579037f-2dea-4fcf-aa7d-e905464cd1be
 - **可以按患者情况调整**：可自定义眨眼动作、铃声、音量和播放时长。
 - **降低自然眨眼误触发**：通过连续的睁眼、闭眼动作组成呼叫序列。
 - **公益免费**：软件完全免费使用。
+
+## 📄 技术报告
+
+技术报告详细介绍了训练数据的采集与标注流程、眼睛状态识别算法及呼叫判定机制，并展示了系统在多种模拟照护场景下的测试结果。
+
+<p align="center">
+  <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf">
+    <img src="user_manual/docs/reports/blink-call-technical-report.jpg" width="220" alt="Blink Call 智能看护呼叫系统技术报告封面"/>
+  </a>
+  <br/>
+  <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf"><strong>阅读《Blink Call 智能看护呼叫系统技术报告》</strong></a>
+  <br/>
+  中文 PDF · 26 页 · 20.6 MB
+</p>
 
 ## 使用前需要准备
 
@@ -124,12 +140,12 @@ https://github.com/user-attachments/assets/2579037f-2dea-4fcf-aa7d-e905464cd1be
 - [完整用户手册](https://JouleEmbodiedAILab.github.io/blink-call/)
 - [提交问题](https://github.com/JouleEmbodiedAILab/blink-call/issues)
 
-### 加入微信群
+### 微信公众号
 
-欢迎加入用户反馈群，期待您的宝贵建议，助我们持续优化产品功能
+欢迎使用微信扫描下方二维码，关注我们的公众号，了解眨眼呼叫的最新动态。
 
 <p align="center">
-  <img src="assets/images/wechat-group-qr.png" width="360" alt="眨眼呼叫微信群二维码"/>
+  <img src="assets/images/QRCode.png" width="360" alt="眨眼呼叫微信公众号二维码"/>
 </p>
 
 ## 开发者指南

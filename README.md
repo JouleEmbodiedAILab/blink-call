@@ -3,6 +3,7 @@
   <h1><strong>Blink Call</strong></h1>
   <h3><em>A blink-based calling system for ALS patients, detecting custom blink patterns to trigger hands-free calls.</em></h3>
   <p><strong>English</strong> | <a href="README_zh-CN.md">简体中文</a></p>
+  <p><a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf"><strong>Technical Report (Chinese PDF)</strong></a></p>
 </div>
 
 <p align="center">
@@ -28,6 +29,20 @@
   - One-click model download and update support.
 - **Logging and debugging options** for clinical use and algorithm improvement.
 
+## 📄 Technical Report
+
+The technical report describes how the team collected and annotated the training data. It explains the algorithms Blink Call uses to classify eye states and the rules that determine when a blink sequence triggers a call. It also presents test results from a range of simulated caregiving scenarios.
+
+<p align="center">
+  <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf">
+    <img src="user_manual/docs/reports/blink-call-technical-report.jpg" width="220" alt="Cover of the Blink Call technical report"/>
+  </a>
+  <br/>
+  <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf"><strong>Read the Blink Call Technical Report</strong></a>
+  <br/>
+  Chinese PDF · 26 pages · 20.6 MB
+</p>
+
 ---
 
 ## ✨ For User
@@ -42,12 +57,12 @@ If you want to get started quickly, begin here:
 > [!NOTE]
 > Currently, the software is only available for direct download and use on Windows.
 
-### 💬 WeChat Group
+### 💬 WeChat Official Account
 
-Join our user feedback group! We welcome your valuable suggestions to help us continually improve the product's features.
+Scan the QR code below with WeChat to follow our official account for Blink Call updates.
 
 <p align="center">
-  <img src="assets/images/wechat-group-qr.png" width="360" alt="WeChat group QR code for Blink Call"/>
+  <img src="assets/images/QRCode.png" width="360" alt="QR code for the Blink Call WeChat Official Account"/>
 </p>
 
 ---

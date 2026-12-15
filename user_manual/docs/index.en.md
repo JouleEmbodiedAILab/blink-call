@@ -61,6 +61,18 @@ Have the patient and caregiver complete at least one test call together and conf
 
 Repeat the test after changes to the software or environment, such as replacing the camera, moving the computer, or adjusting the blink pattern.
 
+## How Blink Call Works
+
+How does Blink Call distinguish natural blinks from a call for help? What happens when the lighting changes, the camera moves farther away, or part of the face is covered? The report explains how the software works and presents test results for these scenarios.
+
+[Read the Technical Report](reports/blink-call-technical-report.pdf){ .md-button } · Chinese PDF · 26 pages · 20.6 MB
+
 ## Free to Use
 
 This software is completely free and non-profit.
+
+## WeChat Official Account {#wechat}
+
+Scan the QR code below with WeChat to follow our official account for Blink Call updates.
+
+![QR code for the Blink Call WeChat Official Account](images/QRCode.png){ width="260" }
