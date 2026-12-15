@@ -39,8 +39,6 @@ The technical report describes how the team collected and annotated the training
   </a>
   <br/>
   <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf"><strong>Read the Blink Call Technical Report</strong></a>
-  <br/>
-  Chinese PDF · 26 pages · 20.6 MB
 </p>
 
 ---

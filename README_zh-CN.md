@@ -40,8 +40,6 @@ https://github.com/user-attachments/assets/2579037f-2dea-4fcf-aa7d-e905464cd1be
   </a>
   <br/>
   <a href="https://JouleEmbodiedAILab.github.io/blink-call/reports/blink-call-technical-report.pdf"><strong>阅读《Blink Call 智能看护呼叫系统技术报告》</strong></a>
-  <br/>
-  中文 PDF · 26 页 · 20.6 MB
 </p>
 
 ## 使用前需要准备
