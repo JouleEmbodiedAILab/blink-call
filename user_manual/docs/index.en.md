@@ -65,7 +65,7 @@ Repeat the test after changes to the software or environment, such as replacing 
 
 How does Blink Call distinguish natural blinks from a call for help? What happens when the lighting changes, the camera moves farther away, or part of the face is covered? The report explains how the software works and presents test results for these scenarios.
 
-[Read the Technical Report](reports/blink-call-technical-report.pdf){ .md-button } · Chinese PDF · 26 pages · 20.6 MB
+[Read the Technical Report](reports/blink-call-technical-report.pdf){ .md-button }
 
 ## Free to Use
 

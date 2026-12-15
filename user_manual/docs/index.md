@@ -65,7 +65,7 @@
 
 软件怎样区分自然眨眼和主动呼叫？光线、距离和面部遮挡会怎样影响识别？技术报告介绍了眨眼呼叫的工作原理和不同场景下的测试结果。
 
-[阅读技术报告](reports/blink-call-technical-report.pdf){ .md-button }　中文 PDF · 26 页 · 20.6 MB
+[阅读技术报告](reports/blink-call-technical-report.pdf){ .md-button }
 
 ## 公益免费
 
